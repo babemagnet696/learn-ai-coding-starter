@@ -71,6 +71,65 @@ hallucinate(x)✨"""
     assert run(source) == "2\n"
 
 
+def test_slop_reassignment_still_works():
+    source = """slop score = 10✨
+score = score + 1✨
+hallucinate(score)✨"""
+    assert run(source) == "11\n"
+
+
+def test_loadbearing_reads_like_a_normal_variable():
+    source = """loadbearing LIMIT = 100✨
+hallucinate(LIMIT)✨"""
+    assert run(source) == "100\n"
+
+
+def test_loadbearing_initializer_can_be_an_expression():
+    source = """clanker double(n) {
+    ship n * 2✨
+}
+loadbearing LIMIT = double(21) + 1✨
+hallucinate(LIMIT)✨"""
+    assert run(source) == "43\n"
+
+
+def test_loadbearing_can_hold_a_function_reference():
+    source = """clanker double(n) {
+    ship n * 2✨
+}
+loadbearing f = double✨
+hallucinate(f(21))✨"""
+    assert run(source) == "42\n"
+
+
+def test_inner_block_can_shadow_a_loadbearing():
+    source = """loadbearing LIMIT = 100✨
+{
+    loadbearing LIMIT = 200✨
+    hallucinate(LIMIT)✨
+}
+hallucinate(LIMIT)✨"""
+    assert run(source) == "200\n100\n"
+
+
+def test_assigning_outer_loadbearing_from_inner_block_errors():
+    source = """loadbearing LIMIT = 100✨
+{
+    LIMIT = 200✨
+}
+hallucinate(LIMIT)✨"""
+    assert fails(source) == "SlopLang runtime error at line 3: cannot assign to loadbearing 'LIMIT'"
+
+
+def test_loadbearing_inside_function_is_local():
+    source = """clanker f() {
+    loadbearing LOCAL = 1✨
+    ship LOCAL✨
+}
+hallucinate(f())✨"""
+    assert run(source) == "1\n"
+
+
 def test_loop_body_is_a_fresh_scope_each_iteration():
     source = """slop i = 0✨
 ralph i < 3 {
