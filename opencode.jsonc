@@ -44,5 +44,15 @@
       "resource": "explore",
       "effect": "deny",
     },
+    {
+      "action": "read",
+      "resource": "opencode.jsonc",
+      "effect": "deny",
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny",
+    },
   ],
 }
