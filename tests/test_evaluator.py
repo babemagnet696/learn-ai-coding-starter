@@ -209,6 +209,23 @@ hallucinate(hallucinate)✨"""
     assert run(source) == "0\n-42\nstr\n✅\n❌\nnil\n<clanker f>\n<clanker hallucinate>\n"
 
 
+def test_hallucinate_joins_arguments_with_spaces():
+    assert run("hallucinate(1, “two”, ✅)✨") == "1 two ✅\n"
+
+
+def test_hallucinate_with_no_arguments_prints_a_blank_line():
+    assert run("hallucinate()✨") == "\n"
+
+
+def test_hallucinate_accepts_many_arguments():
+    arguments = ", ".join(str(n) for n in range(10))
+    assert run(f"hallucinate({arguments})✨") == "0 1 2 3 4 5 6 7 8 9\n"
+
+
+def test_hallucinate_returns_nil():
+    assert run("hallucinate(hallucinate(“hi”))✨") == "hi\nnil\n"
+
+
 def test_variation_selector_after_emoji_is_accepted():
     assert run("hallucinate(✅️)✨️\nhallucinate(❌️)✨️") == "✅\n❌\n"
 
