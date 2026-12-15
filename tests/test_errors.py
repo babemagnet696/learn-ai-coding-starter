@@ -83,6 +83,9 @@ CASES = [
         1,
         "operands of '+' must both be numbers or both be strings, got string and number",
     ),
+    ("hallucinate(1 / 0)✨", "runtime", 1, "division by zero"),
+    ("hallucinate(0 / 0)✨", "runtime", 1, "division by zero"),
+    ("hallucinate(1 / (2 - 2))✨", "runtime", 1, "division by zero"),
 ]
 
 
