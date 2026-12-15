@@ -55,6 +55,18 @@ def test_string_may_contain_em_dash_and_opening_quote():
     assert tokenize("“x — “y”")[0].literal == "x — “y"
 
 
+def test_comment_line_increments_line_number():
+    tokens = tokenize("— comment\nhallucinate")
+    assert tokens[0].type is TokenType.IDENTIFIER
+    assert tokens[0].line == 2
+
+
+def test_comment_at_end_of_file_does_not_advance_past_eof():
+    tokens = tokenize("hallucinate\n— trailing comment")
+    assert tokens[-1].type is TokenType.EOF
+    assert tokens[-1].line == 2
+
+
 @pytest.mark.parametrize(
     ("source", "line", "message"),
     [
