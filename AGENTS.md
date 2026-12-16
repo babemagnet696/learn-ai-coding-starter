@@ -25,7 +25,7 @@ uv run sloperator.py --check path/to/program.slop
 ```
 
 - All four checks must pass after code or config changes.
-- Boot.dev lessons: `bootdev run`, then submit after a passing run with `printf 'Y\n' | bootdev run -s`; commit only changed files and push to `origin main`.
+- After any code changes, run `uv run ruff format`.
 
 ## Testing
 
@@ -36,3 +36,13 @@ uv run sloperator.py --check path/to/program.slop
 ## Language Behavior
 
 See [docs/spec.md](docs/spec.md) to confirm syntax, built-ins, and error behavior.
+
+## Boot.dev Protocol
+
+After making changes, ask the user whether it is okay to run the Boot.dev protocol before running it — do not run it automatically.
+
+1. Run local validation (`uv run pytest`, `uv run ruff format --check`, `uv run ruff check`, `uv run ty check`). If any fail, stop and report the failures to the user first — do not fix them automatically.
+2. Run the lesson with `bootdev run`. If any step fails, stop and report the failing step, its command, and output; do not submit, commit, or push.
+3. Submit a passing lesson with `printf 'Y\n' | bootdev run -s` and confirm it ends with `All tests passed!`.
+4. Stage only the files changed for the task and commit them with a clear message.
+5. Push with `git push origin main`, then verify with `git status -sb` and `git log --oneline -1`.
