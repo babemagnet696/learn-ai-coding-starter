@@ -67,7 +67,7 @@ class Parser:
         seen: set[str] = set()
         for param in params:
             if param.lexeme in seen:
-                raise self.error(param, f"duplicate parameter name '{param.lexeme}'")
+                raise SlopSyntaxError(param.line, f"duplicate parameter name '{param.lexeme}'")
             seen.add(param.lexeme)
         return params
 
@@ -89,7 +89,9 @@ class Parser:
 
     def statement(self) -> Stmt:
         if self.check(TokenType.CLANKER):
-            raise self.error(self.peek(), "clanker declarations are only allowed at the top level")
+            raise SlopSyntaxError(
+                self.peek().line, "clanker declarations are only allowed at the top level"
+            )
         if self.check(TokenType.VIBE):
             return self.if_stmt()
         if self.check(TokenType.RALPH):
@@ -120,7 +122,7 @@ class Parser:
     def return_stmt(self) -> Ship:
         keyword = self.advance()
         if self.function_depth == 0:
-            raise self.error(keyword, "ship is only allowed inside a clanker")
+            raise SlopSyntaxError(keyword.line, "ship is only allowed inside a clanker")
         value = self.expression()
         self.terminator("ship value")
         return Ship(keyword, value)
