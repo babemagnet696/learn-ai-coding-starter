@@ -41,7 +41,7 @@ See [docs/spec.md](docs/spec.md) to confirm syntax, built-ins, and error behavio
 
 After making changes, ask the user whether it is okay to run the Boot.dev protocol before running it — do not run it automatically.
 
-1. Run local validation (`uv run pytest`, `uv run ruff format --check`, `uv run ruff check`, `uv run ty check`). If any fail, stop and report the failures to the user first — do not fix them automatically.
+1. Run the `validate` skill (`@validate`) for local validation. If any check fails, stop and report the failures to the user first — do not fix them automatically.
 2. Run the lesson with `bootdev run`. If any step fails, stop and report the failing step, its command, and output; do not submit, commit, or push.
 3. Submit a passing lesson with `printf 'Y\n' | bootdev run -s` and confirm it ends with `All tests passed!`.
 4. Stage only the files changed for the task and commit them with a clear message.
