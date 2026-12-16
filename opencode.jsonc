@@ -68,7 +68,8 @@
       },
       "celesketch": {
         "type": "remote",
-        "url": "https://www.celesketch.com/mcp"
+        "url": "https://www.celesketch.com/mcp",
+        "disabled": true
       }
     }
   },
